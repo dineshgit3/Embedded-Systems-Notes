@@ -1,0 +1,34 @@
+##Question:
+Explain power-on to application execution in Zynq UltraScale+?
+Structured Answer Format:
+1.BootROM
+2.FSBL
+3.DDR init
+4.Bitstream loading (if needed)
+5.Application loading
+6.Handoff
+
+##Strong Interview Answer:
+On power-on, the Zynq UltraScale+ executes code from the internal BootROM.
+
+The BootROM checks the boot mode pins to determine the boot source — like QSPI, SD card, or JTAG.
+
+It then loads the First Stage Boot Loader (FSBL) from the selected boot device into On-Chip Memory (OCM), not DDR, because DDR is not initialized yet.
+
+The FSBL is responsible for:
+
+Initializing clocks and PLLs
+
+Configuring MIO/IO multiplexing
+
+Initializing DDR controller and performing DDR calibration
+
+Optionally loading the FPGA bitstream
+
+Initializing basic peripherals required for boot
+
+Once DDR is initialized, the FSBL copies the application ELF from boot device into DDR memory.
+
+After completing initialization and any necessary hardware checks, FSBL performs a handoff by branching to the application entry point in DDR.
+
+From there, my bare-metal application starts execution.
